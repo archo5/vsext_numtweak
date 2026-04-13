@@ -62,6 +62,11 @@ namespace numtweak
 		{
 			var tb = textAdmt.Content as TextBlock;
 			tb.Inlines.Clear();
+			if (hlchar < 0 || hlchar >= text.Length)
+			{
+				tb.Inlines.Add(new Run(text));
+				return;
+			}
 			tb.Inlines.Add(new Run(text.Substring(0, hlchar)));
 			tb.Inlines.Add(new Underline(new Run(text.Substring(hlchar, 1))));
 			tb.Inlines.Add(new Run(text.Substring(hlchar + 1)));

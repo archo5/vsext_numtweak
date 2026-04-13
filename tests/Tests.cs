@@ -20,7 +20,7 @@ namespace numtweak.tests
 		{
 			Assert.AreEqual(new ARange() { start = 0, end = 5 },
 				Util.ExpandNumRange(new ARange() { start = 3, end = 3 }, new StrA("12345")));
-			Assert.AreEqual(new ARange() { start = 2, end = 2 },
+			Assert.AreEqual(ARange.Null,
 				Util.ExpandNumRange(new ARange() { start = 2, end = 2 }, new StrA("nope")));
 		}
 
@@ -49,11 +49,15 @@ namespace numtweak.tests
 		public void ExpandPreviewString()
 		{
 			// no-ops
+			Assert.AreEqual("11", Util.ExpandPreviewString("11", 0));
+			Assert.AreEqual("11", Util.ExpandPreviewString("11", 1));
 			Assert.AreEqual("11.11", Util.ExpandPreviewString("11.11", 0));
 			Assert.AreEqual("11.11", Util.ExpandPreviewString("11.11", 1));
 			Assert.AreEqual("11.11", Util.ExpandPreviewString("11.11", -1));
 			Assert.AreEqual("11.11", Util.ExpandPreviewString("11.11", -2));
 			// basic
+			Assert.AreEqual("011", Util.ExpandPreviewString("11", 2));
+			Assert.AreEqual("11.0", Util.ExpandPreviewString("11", -1));
 			Assert.AreEqual("011.11", Util.ExpandPreviewString("11.11", 2));
 			Assert.AreEqual("11.110", Util.ExpandPreviewString("11.11", -3));
 			// sign
@@ -63,6 +67,9 @@ namespace numtweak.tests
 		[TestMethod]
 		public void FindCharFromEditPos()
 		{
+			Assert.AreEqual(0, Util.FindCharFromEditPos("123", 2));
+			Assert.AreEqual(1, Util.FindCharFromEditPos("123", 1));
+			Assert.AreEqual(2, Util.FindCharFromEditPos("123", 0));
 			Assert.AreEqual(0, Util.FindCharFromEditPos("123.456", 2));
 			Assert.AreEqual(1, Util.FindCharFromEditPos("123.456", 1));
 			Assert.AreEqual(2, Util.FindCharFromEditPos("123.456", 0));

@@ -50,12 +50,28 @@ namespace numtweak
 			return false;
 		}
 
+		static string ReadRangeFromStr(ARange range, IString str)
+		{
+			var ca = new char[range.Length];
+			for (int i = 0; i < range.Length; i++)
+				ca[i] = str[range.start + i];
+			return new string(ca);
+		}
+
 		public static ARange ExpandNumRange(ARange range, IString str)
 		{
 			while (range.start > 0 && IsNumeric(str[range.start - 1]) && ValidAdjacentSeq(str, range.start - 1))
 				range.start--;
 			while (range.end < str.Length && IsNumeric(str[range.end]) && ValidAdjacentSeq(str, range.end - 1))
 				range.end++;
+
+			decimal dummy;
+			if (!decimal.TryParse(
+				ReadRangeFromStr(range, str),
+				NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint,
+				CultureInfo.InvariantCulture,
+				out dummy))
+				return ARange.Null;
 			return range;
 		}
 
@@ -137,8 +153,11 @@ namespace numtweak
 
 		public static int FindCharFromEditPos(string str, int adjustpos)
 		{
-			// it is expected that this exists in the string
 			int cpos = str.IndexOf(".");
+			if (cpos < 0 && adjustpos < 0)
+				throw new Exception("adjustpos < 0 when no decimal point");
+			if (cpos < 0)
+				cpos = str.Length;
 			if (adjustpos >= 0)
 				return cpos - 1 - adjustpos;
 			else
