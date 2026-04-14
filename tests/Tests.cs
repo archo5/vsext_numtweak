@@ -31,6 +31,8 @@ namespace numtweak.tests
 				Util.AdjustRangeToNumber(new ARange() { start = 3, end = 3 }, new StrA("12345")));
 			Assert.AreEqual(ARange.Null,
 				Util.AdjustRangeToNumber(new ARange() { start = 2, end = 2 }, new StrA("nope")));
+			Assert.AreEqual(new ARange() { start = 0, end = 4 },
+				Util.AdjustRangeToNumber(new ARange() { start = 4, end = 4 }, new StrA("123.")));
 		}
 
 		[TestMethod]
@@ -42,7 +44,8 @@ namespace numtweak.tests
 			Assert.AreEqual("10", Util.AdjustDigitOfString("0", 1, true));
 			Assert.AreEqual("0.001", Util.AdjustDigitOfString("0", -3, true));
 			Assert.AreEqual("1000", Util.AdjustDigitOfString("0", 3, true));
-			Assert.AreEqual("100", Util.AdjustDigitOfString("100.01", -2, false));
+			Assert.AreEqual("100.", Util.AdjustDigitOfString("100.01", -2, false));
+			Assert.AreEqual("5.", Util.AdjustDigitOfString("4.", 0, true));
 		}
 
 		[TestMethod]

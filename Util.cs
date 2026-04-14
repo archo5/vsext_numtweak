@@ -30,6 +30,7 @@ namespace numtweak
 	public static class Util
 	{
 		public static bool IsDigit(char c) { return c >= '0' && c <= '9'; }
+		public static bool IsDigitOrDP(char c) { return IsDigit(c) || c == '.'; }
 		public static bool IsNumeric(char c)
 		{
 			if (c >= '0' && c <= '9')
@@ -86,7 +87,7 @@ namespace numtweak
 			{
 				if (range.end < str.Length && IsDigit(str[range.end]))
 					range.end++;
-				else if (range.start > 0 && IsDigit(str[range.start - 1]))
+				else if (range.start > 0 && IsDigitOrDP(str[range.start - 1]))
 					range.start--;
 				else
 					return ARange.Null;
@@ -116,15 +117,14 @@ namespace numtweak
 
 		public static string AdjustDigitOfString(string numstr, int adjustpos, bool inc)
 		{
+			bool enddot = numstr.EndsWith(".");
 			decimal dec = decimal.Parse(numstr, NumberStyles.AllowLeadingSign | NumberStyles.AllowDecimalPoint, CultureInfo.InvariantCulture);
 			dec += new decimal(Math.Pow(10, adjustpos) * (inc ? 1 : -1));
 			string ret = dec.ToString(CultureInfo.InvariantCulture);
 			if (ret.Contains("."))
-			{
 				ret = ret.TrimEnd('0');
-				if (ret.EndsWith("."))
-					ret = ret.Substring(0, ret.Length - 1);
-			}
+			else if (enddot)
+				ret += ".";
 			return ret;
 		}
 
